@@ -9,10 +9,10 @@ export function buildGriddle(quality: Quality): THREE.Group {
   const mat = new THREE.MeshStandardMaterial({
     map: tex.color,
     roughnessMap: tex.rough,
-    roughness: 0.92,
-    metalness: 0.12,
-    envMapIntensity: 0.2,
-    color: 0xb0b0b0,
+    roughness: 0.7,
+    metalness: 0.45,
+    envMapIntensity: 0.45,
+    color: 0x8c9096,
   })
   const top = new THREE.Mesh(new THREE.BoxGeometry(22, 0.5, 14), mat)
   top.position.y = -0.25
@@ -44,18 +44,24 @@ export function buildTools(): Tools {
   handle.castShadow = true
   press.add(disc, rim, post, handle)
 
+  const bar = (from: THREE.Vector3, to: THREE.Vector3, r: number, mat: THREE.Material) => {
+    const len = from.distanceTo(to)
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 20), mat)
+    m.position.copy(from).add(to).multiplyScalar(0.5)
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize())
+    m.castShadow = true
+    return m
+  }
   const spatula = new THREE.Group()
-  const blade = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.025, 1.1, 1, 1, 1), steel)
+  const blade = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.03, 1.1), steel)
+  blade.position.y = 0.015
   blade.castShadow = true
-  const neck = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.04, 0.2), steel)
-  neck.position.set(1.1, 0.14, 0)
-  neck.rotation.z = 0.22
-  const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 1.5, 20), dark)
-  grip.rotation.z = Math.PI / 2 - 0.22
-  grip.position.set(2.0, 0.34, 0)
-  grip.castShadow = true
-  spatula.add(blade, neck, grip)
-  spatula.position.set(1.4, 0.02, -2.5)
+  // collo e manico sono un'unica asta continua: nessun pezzo staccato
+  const p0 = new THREE.Vector3(0.7, 0.03, 0)
+  const p1 = new THREE.Vector3(1.55, 0.38, 0)
+  const p2 = new THREE.Vector3(2.9, 0.72, 0)
+  spatula.add(blade, bar(p0, p1, 0.035, steel), bar(p1, p2, 0.085, dark))
+  spatula.position.set(1.4, 0, -2.5)
   spatula.rotation.y = 0.45
 
   const group = new THREE.Group()

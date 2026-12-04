@@ -52,14 +52,14 @@ export async function createCinematic(canvas: HTMLCanvasElement, opts: EngineOpt
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80)
 
   // Luci: chiave calda, controluce arancio, riempimento tenue
-  const key = new THREE.SpotLight(0xfff1de, 230, 40, 0.5, 0.85, 1.6)
+  const key = new THREE.SpotLight(0xfff4e6, 200, 40, 0.5, 0.85, 1.6)
   key.castShadow = high
   key.shadow.mapSize.set(1024, 1024)
   key.shadow.bias = -0.0004
   key.shadow.normalBias = 0.02
   key.shadow.camera.near = 2
   key.shadow.camera.far = 30
-  const rim = new THREE.DirectionalLight(0xff6a1f, 1.3)
+  const rim = new THREE.DirectionalLight(0xffc08a, 0.5)
   const rim2 = new THREE.DirectionalLight(0xffb070, 0.9)
   const fill = new THREE.HemisphereLight(0x9a8f86, 0x1a1411, 0.55)
   scene.add(key, key.target, rim, rim2, fill)
@@ -132,7 +132,6 @@ export async function createCinematic(canvas: HTMLCanvasElement, opts: EngineOpt
     pointer.sy += (pointer.y - pointer.sy) * (1 - Math.exp(-dt * 5))
 
     sample(current, params)
-    canvas.dataset.p = current.toFixed(3) + '/' + target.toFixed(3)
     update()
     renderer.render(scene, camera)
 
@@ -205,14 +204,14 @@ export async function createCinematic(canvas: HTMLCanvasElement, opts: EngineOpt
       let presence: number
       let y = layer.base + P.explode * i * STACK_GAP
       if (layer.key === 'patty') {
-        presence = Math.max(assembled * (1 - P.grill), P.grill)
+        presence = Math.max(assembled, P.grill)
         y += (0.01 - y) * P.grill
       } else if (layer.key === 'cheddar') {
-        presence = Math.max(assembled * (1 - P.grill), P.grill * P.cheddarIn)
+        presence = Math.max(assembled * (1 - P.stash), P.grill * P.cheddarIn)
         const onPatty = patty.height + 0.02
         y += (onPatty - y) * P.grill
       } else {
-        presence = assembled * (1 - P.grill)
+        presence = assembled * (1 - P.stash)
       }
       const e = easeOut(presence)
       obj.visible = presence > 0.003
@@ -232,7 +231,7 @@ export async function createCinematic(canvas: HTMLCanvasElement, opts: EngineOpt
     const pressY = pressTop + (1 - clamp01(P.press)) * (hover - pressTop)
     tools.press.position.set(0, pressY + (1 - easeOut(t)) * 4, 0)
     tools.press.rotation.y = -0.4
-    tools.spatula.position.y = 0.02 + (1 - easeOut(t)) * 4
+    tools.spatula.position.y = (1 - easeOut(t)) * 4
 
     steam.update(elapsed, P.steam * t, (height * dpr) / (2 * Math.tan((camera.fov * Math.PI) / 360)) * 0.55)
 

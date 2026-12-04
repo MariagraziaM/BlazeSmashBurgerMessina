@@ -266,7 +266,7 @@ export function buildCheddar(quality: Quality): Cheddar {
     const ripple = (fbm3(x * 2.2, z * 2.2, 1.7, 3, 6) - 0.5) * 0.03
     p.setXYZ(i, x, y - droop + ripple, z)
     // fuso: colata morbida sui bordi, angoli che cadono
-    const sag = Math.pow(Math.max(0, rad - 0.7), 1.3) * 0.62 + smoothstep(0.95, 1.0, dx / 1.0) * 0.12
+    const sag = Math.min(0.17, Math.pow(Math.max(0, rad - 0.78), 1.4) * 0.34) + smoothstep(0.9, 1.0, dx / 1.0) * 0.02
     const wob = (fbm3(x * 3.1 + 5, z * 3.1, 8.2, 3, 19) - 0.5) * 0.09 * smoothstep(0.6, 1.2, rad)
     melt[i * 3] = x * (1 + 0.035 * smoothstep(0.7, 1.4, rad))
     melt[i * 3 + 1] = y - sag - droop * 0.4 + wob
@@ -275,12 +275,12 @@ export function buildCheddar(quality: Quality): Cheddar {
   geo.morphAttributes.position = [new THREE.BufferAttribute(melt, 3)]
   geo.computeVertexNormals()
   const mat = new THREE.MeshPhysicalMaterial({
-    color: 0xe8820c,
-    roughness: 0.32,
-    clearcoat: 0.8,
-    clearcoatRoughness: 0.22,
-    emissive: 0x4a1f00,
-    emissiveIntensity: 0.55,
+    color: 0xdc7a08,
+    roughness: 0.4,
+    clearcoat: 0.6,
+    clearcoatRoughness: 0.3,
+    emissive: 0x3a1500,
+    emissiveIntensity: 0.25,
     sheen: 0.5,
     sheenColor: new THREE.Color(0xffd27a),
   })
@@ -394,14 +394,6 @@ export function buildBurger(quality: Quality): Burger {
 
   const blaze = sauce(0xa8230c, 0.88, 0.05, 3, { rough: 0.35, emissive: 0x200400 })
   const bbq = sauce(0x3a1a0c, 0.74, 0.11, 8, { rough: 0.2, wobble: 0.16 })
-  // gocce di salsa che scendono dal bordo
-  const drip = new THREE.Mesh(
-    new THREE.CapsuleGeometry(0.05, 0.1, 4, 10),
-    new THREE.MeshPhysicalMaterial({ color: 0x3a1a0c, roughness: 0.2, clearcoat: 1 }),
-  )
-  drip.position.set(0.62, -0.04, 0.4)
-  bbq.add(drip)
-
   const bacon = buildBacon()
   const pork = buildPork(quality)
 

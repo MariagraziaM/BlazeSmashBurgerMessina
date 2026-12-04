@@ -22,6 +22,8 @@ export interface Params {
   rotY: number
   /** Ingredienti presenti nella pila (0..8), in ordine dal basso */
   assemble: number
+  /** Gli ingredienti diversi da carne e cheddar escono di scena (0 presenti, 1 usciti) */
+  stash: number
   /** 0 pila, 1 la carne è sulla piastra e gli altri ingredienti escono di scena */
   grill: number
   /** 0 pallina di carne, 1 patty schiacciato (morph target) */
@@ -47,28 +49,30 @@ export interface Params {
 type Key = Partial<Params> & { p: number }
 
 const HERO = { camX: 3.0, camY: 1.75, camZ: 5.3, lookX: 0, lookY: 0.72, lookZ: 0 }
-const EXPLODED = { camX: 4.4, camY: 3.9, camZ: 14.4, lookX: 0, lookY: 3.3, lookZ: 0 }
+const EXPLODED = { camX: 4.4, camY: 3.7, camZ: 15.6, lookX: 0, lookY: 3.05, lookZ: 0 }
 
 const keys: Key[] = [
   // 01 — Feel the Smash
-  { p: 0, ...HERO, shift: 1, explode: 0, rotY: 0.5, assemble: 8, grill: 0, smash: 1, cook: 1, press: 0, tool: 0, cheddarIn: 0, melt: 0, steam: 0, labels: 0, halfW: 1.5, mouse: 1 },
+  { p: 0, ...HERO, shift: 1, explode: 0, rotY: 0.5, assemble: 8, stash: 0, grill: 0, smash: 1, cook: 1, press: 0, tool: 0, cheddarIn: 0, melt: 0, steam: 0, labels: 0, halfW: 1.5, mouse: 1 },
   { p: 0.09, rotY: 1.3, mouse: 0.8 },
   // 02 — Anatomia del gusto
   { p: 0.14, camX: 3.8, camY: 2.7, camZ: 7.8, lookY: 1.7, shift: 0.5, explode: 0.4, rotY: 1.8, mouse: 0.3 },
   { p: 0.2, ...EXPLODED, shift: 0.5, explode: 1, rotY: 2.4, labels: 1, halfW: 1.3, mouse: 0 },
   { p: 0.25, rotY: 2.7, labels: 1 },
   { p: 0.285, labels: 0 },
-  // 03 — Lo Smash
-  { p: 0.34, camX: 3.0, camY: 1.9, camZ: 5.2, lookY: 0.3, shift: 0.8, explode: 0, grill: 1, smash: 0, cook: 0, tool: 1, press: 0, rotY: 3.3 },
-  { p: 0.36, assemble: 0, halfW: 1.9 },
-  { p: 0.41, camX: 3.1, camY: 1.5, camZ: 4.9, lookY: 0.4, press: 0.05 },
+  // 03 — Lo Smash: prima escono gli altri ingredienti, poi la carne scende sulla piastra
+  { p: 0.3, stash: 0 },
+  { p: 0.335, stash: 1 },
+  { p: 0.38, camX: 3.0, camY: 1.9, camZ: 5.2, lookY: 0.3, shift: 0.8, explode: 0, grill: 1, smash: 0, cook: 0, tool: 0, press: 0, rotY: 3.3, halfW: 1.9 },
+  { p: 0.4, assemble: 0, tool: 1 },
+  { p: 0.43, camX: 3.1, camY: 1.5, camZ: 4.9, lookY: 0.4, press: 0.05 },
   { p: 0.47, camX: 3.3, camY: 1.1, camZ: 4.6, lookY: 0.4, press: 1, smash: 1, cook: 0.55, steam: 0.8 },
   { p: 0.5, press: 1, cook: 0.8, steam: 0.9 },
   { p: 0.53, camX: 2.8, camY: 1.3, camZ: 4.2, lookY: 0.35, press: 0, tool: 0, cook: 1, steam: 1, cheddarIn: 0, melt: 0 },
   { p: 0.56, cheddarIn: 1, melt: 0 },
   { p: 0.6, melt: 1 },
   // 04 — Strato dopo strato
-  { p: 0.63, halfW: 1.65, camX: 4.0, camY: 3.0, camZ: 8.6, lookY: 1.7, shift: 0.85, explode: 0.5, grill: 0, assemble: 0, cheddarIn: 0, melt: 0, tool: 0, steam: 0, rotY: 0.3 },
+  { p: 0.63, stash: 0, halfW: 1.65, camX: 4.0, camY: 3.0, camZ: 8.6, lookY: 1.7, shift: 0.85, explode: 0.5, grill: 0, assemble: 0, cheddarIn: 0, melt: 0, tool: 0, steam: 0, rotY: 0.3 },
   { p: 0.84, camX: 3.8, camY: 2.7, camZ: 8.0, lookY: 1.4, explode: 0.28, assemble: 8, rotY: 1.2 },
   // 05 — Ready to Smash
   { p: 0.88, halfW: 1.5, ...HERO, camX: 3.2, camY: 1.8, camZ: 5.6, shift: 0.9, explode: 0, rotY: 1.5, mouse: 1 },

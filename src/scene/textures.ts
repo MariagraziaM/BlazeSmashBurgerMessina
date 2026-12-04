@@ -135,9 +135,9 @@ export function makeSteelTextures(size: number) {
   const rough = canvasTexture(
     size,
     pixels(size, (u, v) => {
-      const streak = fbm3(u * 3, v * 140, 0.5, 4, 77)
+      const streak = fbm3(u * 6, v * 40, 0.5, 4, 77)
       const smudge = fbm3(u * 5, v * 5, 4.2, 3, 12)
-      const r = 150 + streak * 50 + smudge * 40
+      const r = 170 + streak * 15 + smudge * 40
       return [r, r, r]
     }),
     false,
@@ -146,9 +146,9 @@ export function makeSteelTextures(size: number) {
   const color = canvasTexture(
     size,
     pixels(size, (u, v) => {
-      const streak = fbm3(u * 3, v * 140, 0.5, 4, 77)
+      const streak = fbm3(u * 6, v * 40, 0.5, 4, 77)
       const smudge = fbm3(u * 5, v * 5, 4.2, 3, 12)
-      const c = 34 + streak * 6 + smudge * 8
+      const c = 30 + streak * 2 + smudge * 5
       return [c * 0.96, c, c * 1.08]
     }),
     true,
