@@ -226,50 +226,6 @@
 }
 
 /* ---------- Strip fotografica ---------- */
-.locale__strip {
-  position: relative;
-  height: clamp(320px, 62vw, 760px);
-  overflow: hidden;
-}
-
-.locale__strip picture,
-.locale__strip img {
-  width: 100%;
-  height: 116%;
-  margin-top: -8%;
-}
-
-.locale__strip img {
-  object-fit: cover;
-  object-position: 50% 30%;
-}
-
-.locale__strip::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgb(17 17 17 / 0.9) 0%, rgb(17 17 17 / 0.1) 55%);
-}
-
-.locale__strip figcaption {
-  position: absolute;
-  inset: auto 0 clamp(1.5rem, 4vw, 3rem);
-  z-index: 1;
-  display: grid;
-  gap: 0.5rem;
-}
-
-.locale__strip figcaption .display {
-  font-size: clamp(2.6rem, 8vw, 7rem);
-  color: var(--blaze);
-}
-
-.locale__strip figcaption span:last-child {
-  max-width: 44ch;
-  color: var(--ink-on-dark-muted);
-  font-size: var(--fs-small);
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);

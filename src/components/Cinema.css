@@ -1,0 +1,514 @@
+.cine {
+  position: relative;
+  background: var(--obsidian);
+  color: var(--ink-on-dark);
+  isolation: isolate;
+}
+
+/* ---------- Stage: poster + canvas + etichette ---------- */
+.cine__stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.cine[data-mode='3d'] .cine__stage {
+  position: sticky;
+  top: 0;
+}
+
+.cine__poster,
+.cine__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cine__poster picture,
+.cine__poster img {
+  width: 100%;
+  height: 100%;
+}
+
+.cine__poster img {
+  object-fit: cover;
+  object-position: 54% 55%;
+}
+
+.cine__poster {
+  transition: opacity 700ms var(--ease-out);
+}
+
+.cine__canvas {
+  display: block;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out);
+}
+
+.cine.is-ready .cine__canvas {
+  opacity: 1;
+}
+
+.cine.is-ready .cine__poster {
+  opacity: 0;
+}
+
+.cine__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(17 17 17 / 0.7) 0%, rgb(17 17 17 / 0) 20%),
+    linear-gradient(0deg, rgb(17 17 17 / 0.96) 0%, rgb(17 17 17 / 0.7) 26%, rgb(17 17 17 / 0.08) 60%);
+}
+
+.cine[data-mode='3d'] .cine__shade {
+  background: radial-gradient(120% 90% at 70% 45%, transparent 40%, rgb(17 17 17 / 0.72) 100%);
+}
+
+/* Etichette editoriali della vista esplosa */
+.cine__labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+
+.cine[data-mode='3d'] .cine__labels {
+  display: block;
+}
+
+.cine__labels li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  gap: 0.1rem;
+  width: clamp(7rem, 14vw, 12rem);
+  margin-top: -1.1rem;
+  opacity: 0;
+  transition: opacity 120ms linear;
+  will-change: transform;
+}
+
+.cine__labels li.is-right {
+  text-align: right;
+}
+
+.cine__label-line {
+  position: absolute;
+  top: 1.05rem;
+  height: 1px;
+  width: var(--len, 0);
+  background: var(--blaze);
+}
+
+.is-left .cine__label-line {
+  left: 100%;
+  margin-left: 0.5rem;
+}
+
+.is-right .cine__label-line {
+  right: 100%;
+  margin-right: 0.5rem;
+}
+
+.cine__label-role {
+  font-size: var(--fs-micro);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blaze);
+}
+
+.cine__label-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.65rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ---------- Capitoli: testo che scorre sopra lo stage ---------- */
+.cine__chapters {
+  position: relative;
+  z-index: 1;
+  margin-top: -100vh;
+  margin-top: -100svh;
+}
+
+.cine__ch {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: calc(var(--header-h) + 2rem) clamp(2.5rem, 8vh, 5rem);
+}
+
+.cine__copy {
+  display: grid;
+  gap: 1.1rem;
+  align-content: end;
+}
+
+.cine__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  animation: cine-fade 0.8s var(--ease-out) 0.25s both;
+}
+
+.cine__dot {
+  width: 8px;
+  height: 8px;
+  background: var(--blaze);
+  box-shadow: 0 0 0 4px rgb(255 104 31 / 0.22);
+}
+
+.cine__title {
+  font-size: var(--fs-h2);
+  max-width: 11ch;
+}
+
+.cine__title span:not(.cine__line):not(.visually-hidden) {
+  color: var(--blaze);
+}
+
+.cine[data-mode='3d'] .cine__title--mega {
+  font-size: clamp(4rem, 12.5vw, 12rem);
+}
+
+.cine__title--mega {
+  max-width: none;
+  font-size: clamp(4.4rem, 19.5vw, 15.5rem);
+  line-height: 0.84;
+  margin-left: -0.04em;
+}
+
+.cine__title--big {
+  font-size: clamp(3.4rem, 9vw, 8rem);
+  max-width: none;
+}
+
+.cine__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.cine__line > span {
+  display: block;
+  animation: cine-line 1.05s var(--ease-smash) both;
+}
+
+.cine__line:nth-child(1) > span {
+  animation-delay: 0.1s;
+}
+
+.cine__line--accent > span {
+  color: var(--blaze);
+  animation-delay: 0.22s;
+}
+
+.cine__text {
+  max-width: 34ch;
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-on-dark-muted);
+}
+
+.cine__bottom {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: clamp(0.5rem, 2vh, 1.5rem);
+  animation: cine-fade 0.8s var(--ease-out) 0.55s both;
+}
+
+.cine__lead {
+  max-width: 22ch;
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cine__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cine__address {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-on-dark-muted);
+}
+
+.cine__cue {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(2rem, 6vh, 4.5rem);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 44px;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.cine__cue-line {
+  position: relative;
+  width: 1px;
+  height: 64px;
+  background: var(--line-dark);
+  overflow: hidden;
+}
+
+.cine__cue-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--blaze);
+  animation: cine-cue 2.4s var(--ease-in-out) infinite;
+}
+
+/* Lista ingredienti: solo nella versione senza 3D (e per i lettori di schermo) */
+.cine__list {
+  display: grid;
+  gap: 0;
+  max-width: 28rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.cine__list li {
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line-dark);
+  font-weight: 700;
+}
+
+.cine__list li span {
+  font-family: var(--font-display);
+  color: var(--blaze);
+}
+
+.cine[data-mode='3d'] .cine__list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.cine__static-media {
+  display: none;
+}
+
+/* ---------- Modalità 3D: durata dei capitoli ---------- */
+.cine[data-mode='3d'] .cine__ch {
+  min-height: 0;
+}
+
+.cine[data-mode='3d'] .cine__ch[data-ch='1'] {
+  height: 100svh;
+}
+
+.cine[data-mode='3d'] .cine__ch[data-ch='2'] {
+  height: 140svh;
+}
+
+.cine[data-mode='3d'] .cine__ch[data-ch='3'] {
+  height: 170svh;
+}
+
+.cine[data-mode='3d'] .cine__ch[data-ch='4'] {
+  height: 170svh;
+}
+
+.cine[data-mode='3d'] .cine__ch[data-ch='5'] {
+  height: 100svh;
+}
+
+/* Il testo dei capitoli intermedi resta ancorato a metà del blocco */
+.cine[data-mode='3d'] .cine__ch:not([data-ch='1']):not([data-ch='5']) {
+  align-items: center;
+  padding-block: 0;
+}
+
+.cine[data-mode='3d'] .cine__ch:not([data-ch='1']) .cine__copy {
+  align-content: center;
+}
+
+/* ---------- Modalità statica (senza 3D) ---------- */
+.cine:not([data-mode='3d']) .cine__ch:not([data-ch='1']) {
+  min-height: 0;
+  padding-block: clamp(4rem, 10vw, 8rem);
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  background: var(--obsidian);
+}
+
+.cine:not([data-mode='3d']) .cine__static-media {
+  display: block;
+  padding-inline: var(--gutter);
+}
+
+.cine:not([data-mode='3d']) .cine__static-media img {
+  width: 100%;
+  max-width: 44rem;
+  height: auto;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 899px) {
+  .cine__copy {
+    text-shadow: 0 1px 18px rgb(17 17 17 / 0.8);
+  }
+
+  /* Il testo sta nel terzo basso dello schermo, la scena sopra */
+  .cine[data-mode='3d'] .cine__ch:not([data-ch='1']):not([data-ch='5']) {
+    align-items: center;
+    padding-top: 62svh;
+  }
+
+  .cine[data-mode='3d'] .cine__ch[data-ch='2'] {
+    height: 120svh;
+  }
+
+  .cine[data-mode='3d'] .cine__ch[data-ch='3'],
+  .cine[data-mode='3d'] .cine__ch[data-ch='4'] {
+    height: 130svh;
+  }
+
+  .cine[data-mode='3d'] .cine__ch[data-ch='5'] {
+    height: 90svh;
+  }
+
+  .cine__title {
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
+
+  .cine__text {
+    font-size: 1rem;
+    max-width: 30ch;
+  }
+
+  .cine__labels li {
+    width: 6.5rem;
+  }
+
+  .cine__label-name {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .cine__poster {
+    bottom: auto;
+    height: 66svh;
+  }
+
+  .cine__poster img {
+    object-position: 50% 40%;
+  }
+
+  .cine__shade {
+    background:
+      linear-gradient(180deg, rgb(17 17 17 / 0.6) 0%, rgb(17 17 17 / 0) 18%),
+      linear-gradient(0deg, var(--obsidian) 34%, rgb(17 17 17 / 0.7) 48%, rgb(17 17 17 / 0) 66%);
+  }
+
+  .cine[data-mode='3d'] .cine__shade {
+    background: linear-gradient(0deg, rgb(17 17 17 / 0.92) 0%, rgb(17 17 17 / 0.55) 30%, transparent 55%);
+  }
+
+  .cine[data-mode='3d'] .cine__poster {
+    height: 100%;
+  }
+}
+
+@media (min-width: 720px) {
+  .cine__bottom {
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: 2.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .cine:not([data-mode='3d']) .cine__ch:not([data-ch='1']) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cine__cue {
+    display: flex;
+  }
+
+  .cine__copy {
+    padding-right: 6rem;
+  }
+
+  /* Il testo sta a sinistra, la scena a destra */
+  .cine[data-mode='3d'] .cine__ch:not([data-ch='1']) .cine__text,
+  .cine[data-mode='3d'] .cine__ch:not([data-ch='1']) .cine__title {
+    max-width: 14ch;
+  }
+
+  .cine[data-mode='3d'] .cine__ch:not([data-ch='1']) .cine__text {
+    max-width: 30ch;
+  }
+}
+
+@keyframes cine-line {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+
+@keyframes cine-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+}
+
+@keyframes cine-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  55%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cine__line > span,
+  .cine__kicker,
+  .cine__bottom,
+  .cine__cue-line::after {
+    animation: none;
+  }
+
+  .cine__canvas,
+  .cine__poster {
+    transition: none;
+  }
+}

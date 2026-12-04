@@ -106,7 +106,7 @@ export function Menu({ onOpenProduct }: MenuProps) {
               <li key={p.id} className="menu__item">
                 <button type="button" className="menu__row" onClick={() => onOpenProduct(p.id)} aria-haspopup="dialog">
                   <span className="menu__num" aria-hidden="true">
-                    {p.number ?? String(i + 1).padStart(2, '0')}
+                    {String(i + 1).padStart(2, '0')}
                   </span>
                   {p.image ? (
                     <span className="menu__thumb">
@@ -142,8 +142,8 @@ export function Menu({ onOpenProduct }: MenuProps) {
 
         <footer className="menu__foot">
           <p>
-            {site.showPrices && 'Prezzi indicativi rilevati sulle app di consegna: in negozio possono variare. '}
-            Per allergeni e intolleranze chiedi al personale prima di ordinare.
+            {site.showPrices && 'I prezzi possono variare in base al canale di ordinazione. '}
+            Il formato menù include patatine fritte e una bibita 33 cl a scelta. Per allergeni e intolleranze chiedi al personale prima di ordinare.
           </p>
           <div className="menu__foot-actions">
             <a className="btn btn--dark" href="#ordina">

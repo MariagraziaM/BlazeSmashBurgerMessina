@@ -1,0 +1,41 @@
+.mcta {
+  position: fixed;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  background: var(--blaze);
+  color: var(--obsidian);
+  font-weight: 800;
+  font-size: 0.9375rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: translateY(160%);
+  transition: transform 360ms var(--ease-out);
+}
+
+.mcta svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.mcta.is-on {
+  transform: none;
+}
+
+@media (max-width: 760px) {
+  .mcta {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcta {
+    transition: none;
+  }
+}

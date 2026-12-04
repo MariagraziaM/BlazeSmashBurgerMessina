@@ -66,7 +66,7 @@ const burgerVariants = (single: number, double: number, triple: number, menuDelt
 
 const single = (price: number): Variant[] => [{ label: 'Prezzo', price }]
 
-export const products: Product[] = [
+const rawProducts: Product[] = [
   // ——— SMASH BURGER ———
   {
     id: 'blaze-smashed',
@@ -323,6 +323,17 @@ export interface Signature {
   /** Parola chiave mostrata in grande dietro al prodotto */
   word: string
 }
+
+/** Numerazione sequenziale per categoria, indipendente dall'ordine delle piattaforme di consegna. */
+export const products: Product[] = (() => {
+  const counters = new Map<CategoryId, number>()
+  return rawProducts.map((p) => {
+    if (!p.number) return p
+    const n = (counters.get(p.category) ?? 0) + 1
+    counters.set(p.category, n)
+    return { ...p, number: String(n).padStart(2, '0') }
+  })
+})()
 
 export const signatures: Signature[] = [
   { productId: 'blaze-smashed', word: 'BLAZE', tagline: 'Il burger che porta il nome di casa: pulled pork, bacon e doppia salsa.' },

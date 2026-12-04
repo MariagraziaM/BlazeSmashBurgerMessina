@@ -51,7 +51,6 @@ def main():
     # Foto marchio
     for name, slug in [
         ("brand_gallery4", "assemblaggio"),
-        ("brand_franchising2", "bancone-lets-smash"),
     ]:
         save(Image.open(SRC / f"{name}.webp"), OUT / "brand" / slug, [480, 700])
 

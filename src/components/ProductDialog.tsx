@@ -92,7 +92,7 @@ export default function ProductDialog({ productId, onClose }: ProductDialogProps
                   </tbody>
                 </table>
                 <p className="pd__fine">
-                  {hasMenuVariant && 'Il menù include patatine e bibita. '}
+                  {hasMenuVariant && 'Il formato menù include patatine fritte e una bibita 33 cl a scelta. '}
                   Prezzi rilevati sulle app di consegna, in negozio possono variare. Allergeni: chiedi al personale.
                 </p>
               </>

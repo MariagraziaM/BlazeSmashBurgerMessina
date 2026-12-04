@@ -2,11 +2,11 @@ import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 import { Delivery } from './components/Delivery'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
-import { Hero } from './components/Hero'
+import { Cinema } from './components/Cinema'
 import { Locale } from './components/Locale'
 import { Menu } from './components/Menu'
+import { MobileCta } from './components/MobileCta'
 import { Signature } from './components/Signature'
-import { Smash } from './components/Smash'
 import { Ticker } from './components/Ticker'
 import { loadMotion, prefersReducedMotion } from './lib/motion'
 
@@ -38,15 +38,15 @@ export default function App() {
       </a>
       <Header />
       <main id="contenuto" tabIndex={-1}>
-        <Hero />
+        <Cinema />
         <Ticker />
         <Signature onOpenProduct={openProduct} />
-        <Smash />
         <Menu onOpenProduct={openProduct} />
         <Locale />
         <Delivery />
       </main>
       <Footer />
+      <MobileCta />
       {dialogRequested && (
         <Suspense fallback={null}>
           <ProductDialog productId={productId} onClose={closeProduct} />

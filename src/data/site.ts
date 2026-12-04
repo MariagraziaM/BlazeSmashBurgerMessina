@@ -98,7 +98,7 @@ export const site = {
 export const navItems = [
   { id: 'home', label: 'Home' },
   { id: 'menu', label: 'Menu' },
-  { id: 'smash', label: 'Lo Smash' },
+  { id: 'capitolo-3', label: 'Lo Smash' },
   { id: 'locale', label: 'Il Locale' },
 ] as const
 

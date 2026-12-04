@@ -1,7 +1,7 @@
 # Blaze SmashBurger Messina — sito vetrina
 
 Sito one-page per **Blaze – Premium Smash Burger, Via Ettore Lombardo Pellegrino 34, Messina**.
-React 19 + TypeScript strict + Vite, motion con GSAP/ScrollTrigger, HTML pre-renderizzato in build.
+React 19 + TypeScript strict + Vite, motion con GSAP/ScrollTrigger, scena 3D con Three.js (caricata a parte), HTML pre-renderizzato in build.
 
 ## Avvio rapido
 
@@ -50,7 +50,8 @@ Interruttori utili in `src/data/site.ts`:
 
 ```
 src/
-  components/   Header, Hero, Ticker, Signature, Smash, Menu, ProductDialog, Locale, Delivery, Footer
+  components/   Header, Cinema, Ticker, Signature, Menu, ProductDialog, Locale, Delivery, Footer, MobileCta
+  scene/        scena 3D (Three.js): regia a keyframe, ingredienti, piastra, motore di rendering
   data/         contenuti tipizzati (site, menu, images)
   hooks/        useMotion: gsap.context con cleanup completo
   lib/motion.ts caricamento asincrono di GSAP, easing della casa, durate
@@ -71,4 +72,14 @@ docs/           fonti, licenze, dati da confermare, pubblicazione, design system
 - [docs/FONTI.md](docs/FONTI.md) — da dove arriva ogni dato
 - [docs/ASSET-LICENZE.md](docs/ASSET-LICENZE.md) — provenienza e autorizzazioni di logo, foto e font
 - [docs/PUBBLICAZIONE.md](docs/PUBBLICAZIONE.md) — checklist di messa online
+- [docs/SCENA-3D.md](docs/SCENA-3D.md) — scena 3D cinematografica: struttura, fallback, prestazioni
 - [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md) — art direction, motion system, scelte tecniche, risultati Lighthouse
+
+## Hosting su Cloudflare (Workers Builds)
+
+`wrangler.jsonc` pubblica la cartella `dist/` come sito statico. Impostazioni del progetto:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Version command: `npx wrangler versions upload`
+- Root directory: `/`

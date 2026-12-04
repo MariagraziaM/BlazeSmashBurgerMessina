@@ -1,9 +1,7 @@
 import { useRef } from 'react'
 import { ArrowUpRight, MapPin, Navigation, Phone } from 'lucide-react'
-import { brandImages } from '../data/images'
 import { site } from '../data/site'
 import { useMotion } from '../hooks/useMotion'
-import { Picture } from './Picture'
 import './Locale.css'
 
 const ringText = `${site.address.street} · ${site.address.postalCode} ${site.address.city} · Let’s smash · `
@@ -25,11 +23,6 @@ export function Locale() {
       stagger: 0.07,
       scrollTrigger: { trigger: '.locale__info', start: 'top 85%' },
     })
-    gsap.fromTo(
-      '.locale__strip img',
-      { yPercent: -8 },
-      { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.locale__strip', start: 'top bottom', end: 'bottom top', scrub: true } },
-    )
   })
 
   const lat = site.geo.lat.toFixed(4)
@@ -137,13 +130,6 @@ export function Locale() {
         </a>
       </div>
 
-      <figure className="locale__strip">
-        <Picture asset={brandImages.counter} sizes="100vw" alt="" />
-        <figcaption className="wrap">
-          <span className="display">Let’s smash!</span>
-          <span>Lo stile Blaze: piastrelle nere, luce calda e l’insegna con il motto del marchio.</span>
-        </figcaption>
-      </figure>
     </section>
   )
 }

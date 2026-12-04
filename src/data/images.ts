@@ -27,7 +27,6 @@ export const brandImages = {
   heroPortrait: img('/images/brand/hero-portrait', [480, 700], 700, 830, 'Smash burger Blaze con cheddar fuso davanti all’insegna luminosa LET’S SMASH'),
   crust: img('/images/brand/crosta', [600, 1000], 1000, 460, 'Dettaglio della crosta caramellata di uno smash burger Blaze'),
   assembly: img('/images/brand/assemblaggio', [480, 675], 675, 450, 'Smash burger Blaze assemblati e pronti per il servizio'),
-  counter: img('/images/brand/bancone-lets-smash', [480, 700], 700, 497, 'Bancone con insegna luminosa LET’S SMASH in un locale Blaze'),
 } as const
 
 const menuImg = (slug: string, alt: string) =>

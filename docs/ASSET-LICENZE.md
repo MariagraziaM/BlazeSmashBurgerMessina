@@ -22,7 +22,6 @@ le varianti ottimizzate AVIF/WebP in `public/images/` (rigenerabili con `npm run
 | `brand/hero-portrait-*` | blazefranchising.it/img/smash_burger.jpg | Hero mobile (stesso scatto, taglio verticale) |
 | `brand/crosta-*` | Ritaglio di slide-4.jpg | Step “Crosta” |
 | `brand/assemblaggio-*` | blazefranchising.it/img/gallery4.jpg | Step “Cheddar & bun” |
-| `brand/bancone-lets-smash-*` | blazefranchising.it/img/franchising2.jpg | Fascia fotografica nella sezione Il Locale, didascalia “Lo stile Blaze” (nessun riferimento a Messina) |
 | `assets-src/brand_gallery1-3`, `arf_3`, `arf_5` | blazefranchising.it e aprireinfranchising.it | Conservati come sorgenti (sala, cassa, birre, tagliere) ma non pubblicati |
 
 Scartate: `gallery5` (cocktail), `gallery6` e `slide-1` (tagli di carne): immagini di repertorio non legate ai prodotti.

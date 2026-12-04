@@ -140,7 +140,7 @@ export function Signature({ onOpenProduct }: SignatureProps) {
             Sei modi di dire <em>smash.</em>
           </h2>
           <p className="sig__intro" data-reveal-item>
-            Una sola regola: Angus Picanha schiacciato sulla piastra. Il resto è carattere.
+            Sei burger firmati Blaze. Scegli il tuo, poi ordinalo.
           </p>
         </header>
 
