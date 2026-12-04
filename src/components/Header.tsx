@@ -6,20 +6,15 @@ import './Header.css'
 export function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [hidden, setHidden] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
 
   // Stato dell'header in base allo scroll (passive, throttled con rAF)
   useEffect(() => {
-    let lastY = window.scrollY
     let ticking = false
     const update = () => {
       const y = window.scrollY
       setScrolled(y > 24)
-      setHidden(y > 480 && y > lastY + 4)
-      if (y < lastY - 4 || y < 480) setHidden(false)
-      lastY = y
       ticking = false
     }
     const onScroll = () => {
@@ -32,10 +27,6 @@ export function Header() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-
-  useEffect(() => {
-    document.documentElement.dataset.header = hidden && !open ? 'hidden' : 'shown'
-  }, [hidden, open])
 
   const close = useCallback((restoreFocus = true) => {
     setOpen(false)
@@ -83,7 +74,7 @@ export function Header() {
 
   return (
     <header
-      className={`site-header${scrolled ? ' is-scrolled' : ''}${hidden && !open ? ' is-hidden' : ''}${open ? ' is-open' : ''}`}
+      className={`site-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}
     >
       <div className="site-header__bar wrap">
         <a href="#home" className="site-header__logo" aria-label="Blaze Messina, torna all’inizio" onClick={() => setOpen(false)}>

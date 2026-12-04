@@ -31,7 +31,6 @@
 .menu__filters {
   position: sticky;
   top: var(--header-h);
-  transition: top 420ms var(--ease-out);
   z-index: 5;
   display: flex;
   gap: 0.5rem;
@@ -85,10 +84,6 @@
 
 .menu__filter[aria-selected='true'] sup {
   color: var(--blaze);
-}
-
-html[data-header='hidden'] .menu__filters {
-  top: 0;
 }
 
 /* ---------- Pannello ---------- */

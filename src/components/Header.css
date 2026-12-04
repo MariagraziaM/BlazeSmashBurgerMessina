@@ -21,10 +21,6 @@
   opacity: 1;
 }
 
-.site-header.is-hidden {
-  transform: translateY(-100%);
-}
-
 .site-header__bar {
   position: relative;
   display: flex;
