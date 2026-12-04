@@ -43,10 +43,32 @@ export function Cinema() {
   const [ready, setReady] = useState(false)
 
   // La durata dei capitoli cambia con la modalità: ScrollTrigger va ricalcolato dopo il commit
+  const userScrolled = useRef(false)
   useEffect(() => {
     if (prefersReducedMotion()) return
     void loadMotion().then(({ ScrollTrigger }) => ScrollTrigger.refresh())
+    // Link con ancora (/#menu): il cambio di layout sposta la pagina, si riallinea al bersaglio
+    // finché l'utente non ha ancora scrollato di sua iniziativa.
+    if (mode === '3d' && window.location.hash && !userScrolled.current) {
+      const target = document.getElementById(window.location.hash.slice(1))
+      if (target) target.scrollIntoView({ behavior: 'instant' as ScrollBehavior })
+    }
   }, [mode])
+
+  useEffect(() => {
+    const mark = () => {
+      userScrolled.current = true
+    }
+    const opts = { passive: true, once: true } as const
+    window.addEventListener('wheel', mark, opts)
+    window.addEventListener('touchstart', mark, opts)
+    window.addEventListener('keydown', mark, { once: true })
+    return () => {
+      window.removeEventListener('wheel', mark)
+      window.removeEventListener('touchstart', mark)
+      window.removeEventListener('keydown', mark)
+    }
+  }, [])
 
   useEffect(() => {
     const section = sectionRef.current
@@ -58,6 +80,7 @@ export function Cinema() {
     let engine: CinematicEngine | null = null
     let canvas: HTMLCanvasElement | null = null
     let building = false
+    let token = 0
     let progress = 0
     let active = false
     const cleanups: Array<() => void> = []
@@ -93,6 +116,7 @@ export function Cinema() {
     const mount = async () => {
       if (engine || building || disposed) return
       building = true
+      const mine = ++token
       try {
         const { createCinematic } = await import('../scene/engine')
         if (disposed) return
@@ -103,7 +127,7 @@ export function Cinema() {
         setMode('3d')
         // Il layout sticky deve esistere prima della misura del canvas
         await new Promise((r) => requestAnimationFrame(r))
-        engine = createCinematic(canvas, {
+        const built = await createCinematic(canvas, {
           quality,
           onLabels,
           onReady: () => setReady(true),
@@ -112,6 +136,11 @@ export function Cinema() {
             setMode('static')
           },
         })
+        if (disposed || mine !== token) {
+          built.dispose()
+          return
+        }
+        engine = built
         engine.setProgress(progress)
         engine.setActive(active)
       } catch {
@@ -122,6 +151,7 @@ export function Cinema() {
     }
 
     const unmount = () => {
+      token++
       engine?.dispose()
       engine = null
       canvas?.remove()

@@ -5,7 +5,7 @@ import type { Quality } from './ingredients'
 
 export function buildGriddle(quality: Quality): THREE.Group {
   const g = new THREE.Group()
-  const tex = makeSteelTextures(quality === 'high' ? 512 : 256)
+  const tex = makeSteelTextures(quality === 'high' ? 256 : 128)
   const mat = new THREE.MeshStandardMaterial({
     map: tex.color,
     roughnessMap: tex.rough,

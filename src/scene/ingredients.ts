@@ -73,7 +73,7 @@ function sauce(color: number, radius: number, height: number, seed: number, opts
 
 function buildBun(top: boolean, quality: Quality, seeds: THREE.BufferGeometry[]): THREE.Group {
   const g = new THREE.Group()
-  const tex = makeBunTextures(quality === 'high' ? 512 : 256)
+  const tex = makeBunTextures(quality === 'high' ? 256 : 128)
   const pts: THREE.Vector2[] = []
   if (top) {
     pts.push(new THREE.Vector2(0, 0.02), new THREE.Vector2(0.96, 0.02), new THREE.Vector2(1.08, 0.07), new THREE.Vector2(1.14, 0.16))
@@ -223,7 +223,7 @@ export function buildPatty(quality: Quality): Patty {
   const material = new THREE.MeshStandardMaterial({
     vertexColors: true,
     roughness: 0.58,
-    bumpMap: makePattyBump(quality === 'high' ? 512 : 256),
+    bumpMap: makePattyBump(quality === 'high' ? 256 : 128),
     bumpScale: 2.2,
     metalness: 0.04,
   })
@@ -298,7 +298,7 @@ export function buildCheddar(quality: Quality): Cheddar {
 
 function buildBacon(): THREE.Group {
   const g = new THREE.Group()
-  const tex = makeBaconTexture(256)
+  const tex = makeBaconTexture(128)
   const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.42, metalness: 0.02 })
   const configs = [
     { rot: 0.22, z: -0.38, x: 0.02, ph: 0.4 },
@@ -341,7 +341,7 @@ function buildPork(quality: Quality): THREE.Group {
     p.setXYZ(i, x * n, y * n, z * n)
   }
   geo.computeVertexNormals()
-  const mat = new THREE.MeshStandardMaterial({ map: makePorkTexture(256), roughness: 0.62, color: 0xffffff })
+  const mat = new THREE.MeshStandardMaterial({ map: makePorkTexture(128), roughness: 0.62, color: 0xffffff })
   const count = quality === 'high' ? 90 : 52
   const inst = new THREE.InstancedMesh(geo, mat, count)
   const rnd = mulberry32(31)

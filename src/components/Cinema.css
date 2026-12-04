@@ -181,13 +181,9 @@
   color: var(--blaze);
 }
 
-.cine[data-mode='3d'] .cine__title--mega {
-  font-size: clamp(4rem, 12.5vw, 12rem);
-}
-
 .cine__title--mega {
   max-width: none;
-  font-size: clamp(4.4rem, 19.5vw, 15.5rem);
+  font-size: clamp(4rem, 12.5vw, 12rem);
   line-height: 0.84;
   margin-left: -0.04em;
 }

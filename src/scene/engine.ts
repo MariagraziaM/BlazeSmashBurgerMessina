@@ -31,7 +31,7 @@ const STACK_GAP = 0.72
 const DROP = 6.5
 const easeOut = (t: number) => 1 - Math.pow(1 - clamp01(t), 3)
 
-export function createCinematic(canvas: HTMLCanvasElement, opts: EngineOptions): CinematicEngine {
+export async function createCinematic(canvas: HTMLCanvasElement, opts: EngineOptions): Promise<CinematicEngine> {
   const high = opts.quality === 'high'
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: high, alpha: true, powerPreference: 'high-performance' })
   renderer.outputColorSpace = THREE.SRGBColorSpace
@@ -283,7 +283,13 @@ export function createCinematic(canvas: HTMLCanvasElement, opts: EngineOptions):
   applySize()
   sample(0, params)
   update()
-  renderer.render(scene, camera)
+  // La compilazione degli shader avviene in parallelo: il thread principale non si blocca
+  try {
+    await renderer.compileAsync(scene, camera)
+  } catch {
+    /* il primo render compilerà in modo sincrono */
+  }
+  if (!disposed) renderer.render(scene, camera)
 
   return {
     setProgress(p) {
