@@ -61,9 +61,10 @@ const keys: Key[] = [
   { p: 0.25, rotY: 2.7, labels: 1 },
   { p: 0.285, labels: 0 },
   // 03 — Lo Smash: prima escono gli altri ingredienti, poi la carne scende sulla piastra
-  { p: 0.3, stash: 0 },
-  { p: 0.335, stash: 1 },
-  { p: 0.38, camX: 3.0, camY: 1.9, camZ: 5.2, lookY: 0.3, shift: 0.8, explode: 0, grill: 1, smash: 0, cook: 0, tool: 0, press: 0, rotY: 3.3, halfW: 1.9 },
+  { p: 0.3, stash: 0, grill: 0 },
+  { p: 0.32, stash: 1, grill: 0 },
+  { p: 0.345, grill: 1 },
+  { p: 0.345, camX: 3.0, camY: 1.9, camZ: 5.2, lookY: 0.3, shift: 0.8, explode: 0, grill: 1, smash: 0, cook: 0, tool: 0, press: 0, rotY: 3.3, halfW: 1.9 },
   { p: 0.4, assemble: 0, tool: 1 },
   { p: 0.43, camX: 3.1, camY: 1.5, camZ: 4.9, lookY: 0.4, press: 0.05 },
   { p: 0.47, camX: 3.3, camY: 1.1, camZ: 4.6, lookY: 0.4, press: 1, smash: 1, cook: 0.55, steam: 0.8 },
