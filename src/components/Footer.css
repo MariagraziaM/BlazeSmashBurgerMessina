@@ -1,0 +1,129 @@
+.footer {
+  position: relative;
+  background: var(--obsidian);
+  border-top: 1px solid var(--line-dark);
+  overflow: hidden;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem 2rem;
+  padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2rem, 5vw, 4rem);
+}
+
+.footer__logo {
+  grid-column: 1 / -1;
+  width: clamp(120px, 14vw, 180px);
+}
+
+.footer__logo img {
+  width: 100%;
+}
+
+.footer__col {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.footer__col:last-child {
+  grid-column: 1 / -1;
+}
+
+.footer__label {
+  font-size: var(--fs-micro);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blaze);
+}
+
+.footer__label--spaced {
+  margin-top: 1rem;
+}
+
+.footer__col ul {
+  display: grid;
+}
+
+.footer__col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-weight: 600;
+  transition: color var(--t-micro) var(--ease-out);
+}
+
+.footer__col a:hover {
+  color: var(--blaze);
+}
+
+.footer__col address {
+  display: grid;
+  gap: 0.25rem;
+  font-style: normal;
+}
+
+.footer__col address a {
+  display: block;
+  padding-block: 0.6rem;
+  min-height: 0;
+}
+
+@media (min-width: 900px) {
+  .footer__top {
+    grid-template-columns: 1.6fr 1fr 1.3fr 1fr;
+  }
+
+  .footer__logo {
+    grid-column: auto;
+  }
+
+  .footer__col:last-child {
+    grid-column: auto;
+  }
+}
+
+.footer__mega {
+  padding-inline: var(--gutter);
+  font-size: clamp(4rem, 15.6vw, 20rem);
+  line-height: 0.82;
+  color: var(--blaze);
+  white-space: nowrap;
+  text-align: center;
+  letter-spacing: -0.01em;
+  transform: translateY(0.06em);
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line-dark);
+  font-size: var(--fs-small);
+  color: var(--ink-on-dark-muted);
+}
+
+.footer__top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.footer__top-link svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--t-micro) var(--ease-out);
+}
+
+.footer__top-link:hover svg {
+  transform: translateY(-3px);
+}

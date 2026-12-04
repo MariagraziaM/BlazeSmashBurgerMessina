@@ -1,0 +1,4 @@
+# Anteprima: nessuna indicizzazione finché il sito non viene approvato.
+# Alla pubblicazione sostituire con:  User-agent: *  /  Allow: /
+User-agent: *
+Disallow: /

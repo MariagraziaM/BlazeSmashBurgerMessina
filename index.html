@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Blaze Messina · Smash Burger in Via Ettore Lombardo Pellegrino</title>
+    <meta
+      name="description"
+      content="Blaze Premium Smash Burger a Messina: smash burger di Angus Picanha schiacciati sulla piastra, chicken, hot dog e fritti. Asporto in Via Ettore Lombardo Pellegrino 34 e consegna con Just Eat, Deliveroo e Glovo."
+    />
+    <!-- Anteprima per la presentazione: rimuovere noindex alla pubblicazione (vedi docs/PUBBLICAZIONE.md) -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#111111" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content="Blaze Messina" />
+    <meta property="og:title" content="Blaze Messina · Feel the smash." />
+    <meta property="og:description" content="Smash burger di Angus Picanha, croccanti fuori e succosi dentro. Via Ettore Lombardo Pellegrino 34, Messina." />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Smash burger Blaze con cheddar fuso e bacon" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset="/images/brand/hero-800.avif 800w, /images/brand/hero-1280.avif 1280w, /images/brand/hero-1920.avif 1920w"
+      imagesizes="100vw"
+      media="(min-width: 901px), (orientation: landscape)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset="/images/brand/hero-portrait-480.avif 480w, /images/brand/hero-portrait-700.avif 700w"
+      imagesizes="100vw"
+      media="(max-width: 900px) and (orientation: portrait)"
+      fetchpriority="high"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Blaze SmashBurger Messina",
+        "alternateName": "Blaze Premium Smash Burger Messina",
+        "servesCuisine": ["Hamburger", "Americana"],
+        "telephone": "+39 090 369 4931",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Via Ettore Lombardo Pellegrino 34",
+          "postalCode": "98123",
+          "addressLocality": "Messina",
+          "addressRegion": "ME",
+          "addressCountry": "IT"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 38.184711, "longitude": 15.555817 },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Blaze+SmashBurger+Messina+Via+Ettore+Lombardo+Pellegrino+34",
+        "potentialAction": [
+          { "@type": "OrderAction", "target": "https://www.justeat.it/restaurants-blaze-premium-smash-burger-messina/menu" },
+          { "@type": "OrderAction", "target": "https://deliveroo.it/it/menu/messina/messina-centro/blaze-smashburger-messina-via-ettore-lombardo-pellegrino-34" },
+          { "@type": "OrderAction", "target": "https://glovoapp.com/it/it/messina/stores/blaze-smash-burger-mes" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <style>
+        .noscript-note { padding: 2rem; font-family: system-ui, sans-serif; background: #111; color: #f5f0e7; }
+      </style>
+      <div class="noscript-note">
+        <p><strong>Blaze SmashBurger Messina</strong> · Via Ettore Lombardo Pellegrino 34, 98123 Messina · Tel. +39 090 369 4931</p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
